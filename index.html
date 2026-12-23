@@ -341,7 +341,7 @@ position:absolute; bottom:32px; left:36px; z-index:5;
 font-size:0.68rem; color:var(--stone); max-width:220px; text-align:left; line-height:1.5;
 }
 .hero-logo{
-width:min(560px, 62vw);
+width:min(710px, 65vw);
 filter: drop-shadow(0 0 60px rgba(163,56,60,0.15));
 }
 .hero-tagline{
@@ -1252,7 +1252,7 @@ padding:100px 6vw 80px;
 .timecode, .timecode-left{ font-size:0.58rem; }
 .timecode-left{ bottom:20px; left:20px; max-width:150px; }
 .timecode{ bottom:20px; right:20px; }
-.hero-logo{ width:min(420px, 74vw); }
+.hero-logo{ width:90vw; }
 .hero-tagline{ font-size:1rem; }
 .cam-settings{ gap:9px; font-size:0.56rem; }
 .cam-chip{ top:14px; right:14px; padding:4px 9px; font-size:0.56rem; }
@@ -1332,17 +1332,6 @@ body{ cursor:auto; }
   .fl-tag{ display:none; }
 }
 
-
-/* ===== HERO PHOTO TRAIL ===== */
-.hero > #heroTrail{ position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
-.trail-img{
-  position:absolute; top:0; left:0;
-  width:clamp(84px, 8.5vw, 140px); aspect-ratio:4/5; object-fit:cover;
-  border-radius:4px; border:1px solid rgba(80,21,23,0.2);
-  box-shadow:0 20px 44px rgba(80,21,23,0.25);
-  opacity:0; will-change:transform, opacity; pointer-events:none;
-}
-@media (hover:none), (pointer:coarse){ #heroTrail{ display:none; } }
 
 .scanline{
 position:fixed;
@@ -1431,9 +1420,13 @@ transition:opacity 0.3s ease, background 0.3s ease;
 .hero-logo.sabi-name { font-size:clamp(2.25rem,6.4vw,5.5rem); line-height:.98; letter-spacing:-.05em; text-align:center; }
 .footer-logo .sabi-name {font-size:1.4rem}
 /* The camera overlay and corner marks sit outside the logo. */
-#top.hero > img.hero-logo {max-height:max(245px, calc(100svh - 380px));object-fit:contain}
+#top.hero > img.hero-logo {max-height:max(322px, 100svh - 318px);object-fit:contain}
 #top.hero > .hero-logo {flex-shrink:0}
-#top.hero {padding-top:36px}
+#top.hero > .hero-tagline {margin-top:clamp(4px, 6svh - 43px, 26px)}
+#top.hero > .waveform {margin-top:clamp(12px, 5svh - 26px, 22px)}
+@media (min-width:481px) and (max-width:640px) {
+  #top.hero > img.hero-logo {width:74vw}
+}
 @media (max-width:1150px) and (min-width:861px) {
   .nav-desktop {gap:clamp(14px,2.2vw,27px)}
   .nav-rec {display:none}
@@ -1457,13 +1450,14 @@ transition:opacity 0.3s ease, background 0.3s ease;
 #top.hero > .rec-tag {top:112px}
 #top.hero > .reticle {top:105px}
 @media(max-width:480px){
-  #top.hero > .scroll-cue {bottom:76px}
+  #top.hero > img.hero-logo {max-height:max(274px, min(100svh - 366px, 44svh))}
+  #top.hero > .scroll-cue {bottom:64px}
   #top.hero > .aperture-deco {top:18% !important;left:22% !important;width:44px !important;height:44px !important}
   #top.hero > .rec-tag {white-space:nowrap}
   #top.hero .fl:nth-child(3),#top.hero .fl:nth-child(7) {top:72% !important}
   #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(3) {left:12% !important}
   #top.hero .fl:nth-child(5),#top.hero .fl:nth-child(7) {right:12% !important}
-  #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(5) {top:max(22%,150px) !important}
+  #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(5) {top:max(21%,136px) !important}
 
   .nav-logo .sabi-name {max-width:9em;font-size:.875rem}
 }
@@ -1541,16 +1535,15 @@ window.addEventListener('error', event => {
 <!-- HERO -->
 <section class="hero" id="top">
 <canvas id="hero-canvas"></canvas>
-<div id="heroTrail" aria-hidden="true"></div>
 <div id="heroFloaters" aria-hidden="true">
-  <div class="fl" data-depth="0.9" style="left:5%; top:20%; --s:1.05;"><div class="fl-inner"><img data-photo="tik" alt=""><span class="fl-tag">TikTok Award</span></div></div>
-  <div class="fl hide-sm" data-depth="0.5" style="left:19%; top:12%; --s:0.7;"><div class="fl-inner"><img data-photo="tikk" alt=""></div></div>
-  <div class="fl" data-depth="1.2" style="left:11%; top:62%; --s:0.95;"><div class="fl-inner"><img data-photo="chobe" alt=""><span class="fl-tag">Chobe Event</span></div></div>
-  <div class="fl hide-sm" data-depth="0.6" style="left:24%; top:74%; --s:0.65;"><div class="fl-inner"><img data-photo="chobee" alt=""></div></div>
+  <div class="fl" style="left:5%; top:20%; --s:1.05;"><div class="fl-inner"><img data-photo="tik" alt=""><span class="fl-tag">TikTok Award</span></div></div>
+  <div class="fl hide-sm" style="left:19%; top:12%; --s:0.7;"><div class="fl-inner"><img data-photo="tikk" alt=""></div></div>
+  <div class="fl" style="left:11%; top:62%; --s:0.95;"><div class="fl-inner"><img data-photo="chobe" alt=""><span class="fl-tag">Chobe Event</span></div></div>
+  <div class="fl hide-sm" style="left:24%; top:74%; --s:0.65;"><div class="fl-inner"><img data-photo="chobee" alt=""></div></div>
 
-  <div class="fl" data-depth="1" style="right:6%; top:18%; --s:1.1;"><div class="fl-inner"><img data-photo="face" alt=""><span class="fl-tag">Face of Ethiopia</span></div></div>
-  <div class="fl hide-sm" data-depth="0.5" style="right:20%; top:10%; --s:0.65;"><div class="fl-inner"><img data-photo="inf" alt=""></div></div>
-  <div class="fl" data-depth="1.3" style="right:9%; top:60%; --s:0.9;"><div class="fl-inner"><img data-photo="in" alt=""><span class="fl-tag">Welcome Program</span></div></div>
+  <div class="fl" style="right:6%; top:18%; --s:1.1;"><div class="fl-inner"><img data-photo="face" alt=""><span class="fl-tag">Face of Ethiopia</span></div></div>
+  <div class="fl hide-sm" style="right:20%; top:10%; --s:0.65;"><div class="fl-inner"><img data-photo="inf" alt=""></div></div>
+  <div class="fl" style="right:9%; top:60%; --s:0.9;"><div class="fl-inner"><img data-photo="in" alt=""><span class="fl-tag">Welcome Program</span></div></div>
 </div>
 <div class="reticle"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
 <div class="rec-tag mono"><span class="rec-dot"></span> REC — ADDIS ABABA</div>
@@ -2352,69 +2345,12 @@ camera.updateProjectionMatrix();
       gsap.to(inner, { rotation: sign()*r(8, 18), duration: r(3.5, 6), ease:'sine.inOut', yoyo:true, repeat:-1 });
     });
 
-    // mouse parallax (desktop only)
-    if (!isTouch0) {
-      const movers = items.map(el => {
-        const d = (parseFloat(el.dataset.depth) || 1) * Math.min(1, hero.clientWidth / 1100);
-        return { d, x: gsap.quickTo(el, 'x', { duration:0.9, ease:'power3' }), y: gsap.quickTo(el, 'y', { duration:0.9, ease:'power3' }) };
-      });
-      hero.addEventListener('mousemove', (e) => {
-        const r = hero.getBoundingClientRect();
-        const nx = (e.clientX - r.left)/r.width - 0.5;
-        const ny = (e.clientY - r.top)/r.height - 0.5;
-        movers.forEach(m => { m.x(-nx * 46 * m.d); m.y(-ny * 36 * m.d); });
-      });
-      hero.addEventListener('mouseleave', () => movers.forEach(m => { m.x(0); m.y(0); }));
-    }
   }
 
   window.addEventListener('hero-ready', start);
   setTimeout(start, 4000); // safety fallback
 })();
 
-
-/* ===== HERO PHOTO TRAIL (follows the cursor) ===== */
-(function(){
-  const hero = document.querySelector('.hero');
-  const layer = document.getElementById('heroTrail');
-  if (!hero || !layer || !window.gsap || prefersReduced0 || isTouch0) return;
-
-  const photos = ["tik", "face", "chobe", "in", "tikk", "inf", "chobee"].map(key=>sabiPhotos[key]);
-  const GAP = 95;          // px the cursor must travel before the next photo drops
-  const MAX_ACTIVE = 9;    // cap on photos on screen at once
-  let idx = 0, active = 0, lastX = null, lastY = null;
-
-  hero.addEventListener('mousemove', (e) => {
-    const r = hero.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (lastX === null){ lastX = x; lastY = y; return; }
-    const dx = x - lastX, dy = y - lastY;
-    if (Math.hypot(dx, dy) < GAP || active >= MAX_ACTIVE) return;
-    if (!hero.querySelector('.fl:not(.missing) img')) return;
-    lastX = x; lastY = y;
-    drop(x, y, dx, dy);
-  });
-  hero.addEventListener('mouseleave', () => { lastX = lastY = null; });
-
-  function drop(x, y, dx, dy){
-    const img = document.createElement('img');
-    img.className = 'trail-img';
-    img.src = photos[idx++ % photos.length];
-    img.alt = '';
-    layer.appendChild(img);
-    active++;
-
-    const w = img.offsetWidth || 110, h = img.offsetHeight || 138;
-    const tilt = gsap.utils.random(-14, 14);
-    const drift = { x: Math.sign(dx) * 18, y: Math.sign(dy) * 18 };
-
-    gsap.timeline({ onComplete: () => { img.remove(); active--; } })
-      .set(img, { x: x - w/2, y: y - h/2, rotation: tilt, scale: 0.55, opacity: 0 })
-      .to(img, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' })
-      .to(img, { x: '+=' + drift.x, y: '+=' + drift.y, duration: 1.1, ease: 'power1.out' }, '<')
-      .to(img, { opacity: 0, scale: 0.8, duration: 0.55, ease: 'power2.in' }, '-=0.5');
-  }
-})();
 
 /* PROCESS — lens fly-through */
 (function(){
