@@ -1,0 +1,7 @@
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/sabimesf/public_html/
+    - /bin/cp -f index.html 01-10.png chobe.png chobee.png face.png in.png inf.png tik.png tikk.png $DEPLOYPATH
+    - /bin/cp -R sabi-assets $DEPLOYPATH
