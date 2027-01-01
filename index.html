@@ -313,7 +313,7 @@ transform:translateY(110%); transition:color 0.3s ease; color: var(--parchment);
 .nav-desktop, .nav-cta{ display:none; }
 }
 .hero{
-position:relative; height:100svh; min-height:640px;
+position:relative; height:100svh; min-height:655px;
 display:flex; flex-direction:column; align-items:center; justify-content:center;
 text-align:center; overflow:hidden;
 background:
@@ -1112,30 +1112,18 @@ width: auto;
 display: block;
 object-fit: contain;
 }
-.socials{
-display:flex;
-gap:26px;
-align-items:center;
+.footer-instagram {
+  display:inline-grid;place-items:center;width:46px;height:46px;
+  border-radius:50%;border:1px solid #50151742;color:var(--wine);
 }
-.socials a{
-font-family:'JetBrains Mono', monospace;
-font-size:0.7rem;
-text-transform:uppercase;
-letter-spacing:0.08em;
-position:relative;
-color: var(--parchment);
+.footer-instagram svg {
+  width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9
 }
-.socials a::after{
-content:'';
-position:absolute;
-left:0;
-bottom:-4px;
-height:1px;
-width:0;
-background:var(--wine-glow);
-transition:width 0.3s ease;
+.footer-instagram:hover,.footer-instagram:focus-visible {background:var(--wine);color:#fff}
+.footer-instagram:focus-visible {outline:2px solid var(--wine);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference) {
+  .footer-instagram {transition:color .2s,background-color .2s,border-color .2s}
 }
-.socials a:hover::after{ width:100%; }
 .fine{
 margin-top:30px;
 font-size:0.68rem;
@@ -1334,7 +1322,7 @@ padding:100px 6vw 80px;
 .testimonial-card{ padding:32px 22px; min-height:auto; }
 .slate-content h2{ font-size:clamp(2rem, 9vw, 3rem); }
 .slate-cta{ padding:16px 26px; font-size:0.72rem; }
-.footer-row{ flex-direction:column; align-items:flex-start; }
+.footer-row{ gap:12px; }
 .footer-logo img{ height:66px; }
 .why-word{ font-size:clamp(2.6rem, 15vw, 4.5rem); }
 .why-copy{ font-size:0.9rem; }
@@ -1494,9 +1482,9 @@ transition:opacity 0.3s ease, background 0.3s ease;
 .hero-logo.sabi-name { font-size:clamp(2.25rem,6.4vw,5.5rem); line-height:.98; letter-spacing:-.05em; text-align:center; }
 .footer-logo .sabi-name {font-size:1.4rem}
 /* The camera overlay and corner marks sit outside the logo. */
-#top.hero > img.hero-logo {max-height:max(322px, 100svh - 318px);object-fit:contain}
+#top.hero > img.hero-logo {max-height:max(268px,100svh - 408px);object-fit:contain}
 #top.hero > .hero-logo {flex-shrink:0}
-#top.hero > .waveform {margin-top:clamp(12px, 5svh - 26px, 22px)}
+#top.hero > .waveform {flex-shrink:0;margin-top:16px}
 @media (min-width:481px) and (max-width:640px) {
   #top.hero > img.hero-logo {width:74vw}
 }
@@ -1509,10 +1497,7 @@ transition:opacity 0.3s ease, background 0.3s ease;
   .work-info h4 {font-size:clamp(1rem,4.6vw,1.35rem)}
   .work-cat {font-size:0.6rem}
 }
-@media (max-height:735px) {
-  #top.hero > .scroll-cue .scroll-cue-line {height:22px}
-  #top.hero > .waveform {margin-top:12px}
-}
+#top.hero > .scroll-cue .scroll-cue-line {height:22px}
 @media (prefers-reduced-motion:reduce) {
   body {cursor:auto}
   .cursor-ring,.cursor-dot {display:none}
@@ -1522,21 +1507,91 @@ transition:opacity 0.3s ease, background 0.3s ease;
 #top.hero > .rec-tag {top:112px}
 #top.hero > .reticle {top:105px}
 @media(max-width:480px){
-  #top.hero > img.hero-logo {max-height:max(274px, min(100svh - 366px, 44svh))}
-  #top.hero > .scroll-cue {bottom:64px}
   #top.hero > .aperture-deco {top:18% !important;left:22% !important;width:44px !important;height:44px !important}
   #top.hero > .rec-tag {white-space:nowrap}
-  #top.hero .fl:nth-child(3),#top.hero .fl:nth-child(7) {top:72% !important}
   #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(3) {left:12% !important}
   #top.hero .fl:nth-child(5),#top.hero .fl:nth-child(7) {right:12% !important}
   /* Leave headroom for the full logo and its tagline on short phones. */
   #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(5) {
-    top:clamp(110px,30svh - 98px,21%) !important;
     width:calc(clamp(24px,4svh,30px) * var(--s,1));
   }
-  #top.hero > img.hero-logo {margin-top:clamp(0px, 844px - 100svh, 32px)}
 
   .nav-logo .sabi-name {max-width:9em;font-size:.875rem}
+}
+/* Sabi hero and Krinfud links */
+#top.hero {
+  padding-block:138px 106px;
+}
+#top.hero > .cam-settings {margin-top:2px}
+.sabi-related {
+  border-top:1px solid #50151740;
+  color:var(--wine);
+  font:500 1rem/1.35 "Inter",sans-serif;
+  letter-spacing:-.025em;
+  text-align:left;
+}
+.sabi-related a {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  column-gap:.65em;
+  min-height:clamp(44px,5.6svh,51px);
+  padding:6px 0;
+  border-bottom:1px solid #50151740;
+}
+.sabi-related a > span {color:#231c1c}
+.sabi-related strong {display:flex;gap:.36em;align-items:center;color:#821a2a;font-weight:700}
+.sabi-related svg {
+  width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;color:#821a2a
+}
+.sabi-related strong svg {width:1em;height:1em;stroke-width:2.2;flex:none}
+.sabi-related a:focus-visible {outline:2px solid var(--wine);outline-offset:3px}
+.sabi-related a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.21em}
+@media(prefers-reduced-motion:no-preference){
+  .sabi-related strong svg {transition:transform .2s ease-out}
+  .sabi-related a:is(:hover,:focus-visible) strong svg {transform:translate(2px,-2px)}
+}
+@media(max-height:735px) {
+  #top.hero {padding-block:132px 84px}
+  #top.hero > img.hero-logo {max-height:max(278px,100svh - 378px)}
+}
+/* Keep both rows above the lower-left camera caption. */
+#top.hero > .sabi-related {
+  position:absolute;left:36px;bottom:82px;
+  width:clamp(350px,23vw,424px);
+  background:rgba(255,255,255,.84);
+  font-size:clamp(.8rem,.86vw,.975rem);
+}
+#top.hero .fl:nth-child(3) {left:8% !important;top:min(54%,100% - 363px) !important}
+#top.hero .fl:nth-child(4) {left:20% !important;top:min(65%,100% - 321px) !important}
+@media(max-aspect-ratio:3/2) and (min-width:981px) {
+  #top.hero .fl:nth-child(3) {top:39% !important}
+  #top.hero .fl:nth-child(4) {left:10% !important;top:61% !important}
+}
+@media(max-width:980px) {
+  #top.hero {padding-block:140px 222px}
+  #top.hero > .sabi-related {bottom:100px}
+  #top.hero .fl:nth-child(3) {left:6% !important;top:min(45%,100% - 412px) !important}
+  #top.hero .fl:nth-child(4) {left:9% !important;top:min(62%,100% - 318px) !important}
+  #top.hero .fl:nth-child(7) {right:6% !important}
+}
+@media(max-width:640px) {
+  #top.hero {padding-block:166px 246px;min-height:657px}
+  #top.hero > img.hero-logo {max-height:max(206px,100svh - 470px)}
+  #top.hero > .scroll-cue {bottom:59px}
+  #top.hero > .sabi-related {bottom:137px;width:min(390px,calc(100% - 72px));font-size:.85rem}
+  #top.hero .fl:nth-child(1),#top.hero .fl:nth-child(5) {top:clamp(112px,17.2svh,19%) !important}
+  #top.hero .fl:nth-child(3),#top.hero .fl:nth-child(7) {top:auto !important;bottom:68px}
+}
+@media(max-width:480px) {
+  #top.hero > .sabi-related {left:20px;bottom:clamp(124px,16.6svh,140px);width:calc(100% - 40px);font-size:clamp(.73rem,3.36vw,.9rem)}
+  #top.hero .fl:nth-child(3) {left:12% !important}
+  #top.hero .fl:nth-child(7) {right:12% !important}
+}
+@media(max-width:375px){
+  .sabi-related .sabi-digital {display:none}
+  .sabi-related strong {gap:.18em}
 }
 .work-item:not(:has(.work-gallery img:not(.missing))) :is(.work-dots,.work-arrow) {display:none}
 .missing {visibility:hidden}
@@ -1640,6 +1695,28 @@ window.addEventListener('error', event => {
 <span>ISO 400</span>
 <span>24FPS</span>
 </div>
+<!-- KRINFUD LINKS -->
+<nav class="sabi-related" aria-label="More from Krinfud">
+  <a href="https://events.krinfud.com/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M7.5 2.5v5m9-5v5M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/>
+    </svg>
+    <span>Planning an event?</span>
+    <strong>Visit Krinfud Events
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </strong>
+  </a>
+  <a href="https://krinfud.com/" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4.5 8H9l10-4.5v16L9 15H4.5A2.5 2.5 0 0 1 2 12.5v-2A2.5 2.5 0 0 1 4.5 8ZM9 8v7m-4 0 1.6 5.5h3.7L8.7 15M21.5 10v3"/>
+    </svg>
+    <span>Need <span class="sabi-digital">digital </span>marketing?</span>
+    <strong>Visit Krinfud Digitals
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </strong>
+  </a>
+</nav>
 <div class="waveform" aria-hidden="true">
 <span style="animation-delay:0s"></span><span style="animation-delay:0.08s"></span><span style="animation-delay:0.16s"></span>
 <span style="animation-delay:0.24s"></span><span style="animation-delay:0.32s"></span><span style="animation-delay:0.4s"></span>
@@ -1978,17 +2055,8 @@ window.addEventListener('error', event => {
   letter-spacing: .16em;
 }
 #work .sr-label {
-  display: flex;
-  align-items: center;
-  gap: .85rem;
   color: var(--accent);
   text-shadow: 0 1px 6px #ffffffb8;
-}
-#work .sr-label::before {
-  content: "";
-  width: 2.65rem;
-  height: 2px;
-  background: currentColor;
 }
 #work .sr-title {
   font: 700 var(--size)/.985 "Sabi Reel", "Arial Narrow", sans-serif;
@@ -2063,7 +2131,6 @@ window.addEventListener('error', event => {
   #work .sr-photo::after { background: linear-gradient(180deg, transparent 34%, #ffffff29 49%, #ffffffcf 69%, var(--paper) 94%); }
   #work .sr-title { margin: .85rem 0 1.1rem; line-height: 1.045; }
   #work .sr-label { font-size: .9rem; }
-  #work .sr-label::before { width: 2rem; }
   #work .sr-open { margin-top: 1.15rem; }
   #work .sr-photo img { object-position: var(--phone-focus, var(--focus, 50% 46%)); }
 }
@@ -2731,11 +2798,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="footer-logo">
 <img width="2048" height="1590" data-photo="01-10" alt="Sabi Media and Production">
 </div>
-<div class="socials">
-<a href="https://www.instagram.com/sabi_media_and_production/" target="_blank" rel="noopener">Instagram</a>
-<a href="#" target="_blank" rel="noopener">TikTok</a>
-<a href="#" target="_blank" rel="noopener">LinkedIn</a>
-</div>
+<a class="footer-instagram" href="https://www.instagram.com/sabi_media_and_production/" target="_blank" rel="noopener noreferrer" aria-label="Sabi Media and Production on Instagram" title="Instagram · @sabi_media_and_production">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.7"/>
+    <circle cx="12" cy="12" r="4.65"/>
+    <circle cx="18.1" cy="5.9" r="1.22" stroke="none" fill="currentColor"/>
+  </svg>
+</a>
 </div>
 <div class="fine">
 <span>© <span id="year"></span> Sabi Media & Production. All rights reserved.</span>
